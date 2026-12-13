@@ -1,0 +1,27 @@
+{
+  "name": "tauri-v2-workbench",
+  "private": true,
+  "author": "Dmitry Osin",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host localhost --port 5183 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "tauri": "tauri",
+    "test": "vite build --ssr src/App.tsx --outDir .test-build && node --test bridge.test.mjs react.test.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.2.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

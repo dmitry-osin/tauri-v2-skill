@@ -1,0 +1,43 @@
+name: Release Tauri v2 skill
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Package the tagged skill
+        run: |
+          git archive --format=zip --output=tauri-v2.zip HEAD -- tauri-v2/
+          unzip -q tauri-v2.zip -d "$RUNNER_TEMP/package"
+          cd "$RUNNER_TEMP/package/tauri-v2"
+          version=$(awk '/^Version / {print $2; exit}' SKILL.md)
+          if [[ "v$version" != "$GITHUB_REF_NAME" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match SKILL.md version $version"
+            exit 1
+          fi
+          python3 scripts/check_examples.py
+          python3 scripts/test_examples.py
+      - name: Attach the ZIP to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null; then
+            gh release upload "$GITHUB_REF_NAME" tauri-v2.zip
+          else
+            gh release create "$GITHUB_REF_NAME" tauri-v2.zip --verify-tag \
+              --title "Tauri v2 skill $GITHUB_REF_NAME" \
+              --notes 'Extract `tauri-v2.zip` into `~/.agents/skills/` or your project’s `.agents/skills/` directory. Open your project in Codex and type `$tauri-v2` to use the skill.
+
+          The ZIP includes the guides, examples, and offline checks. The four runnable desktop apps are available in the source archives.'
+          fi

@@ -1,0 +1,7 @@
+[[permission]]
+identifier = "allow-editor-greeting"
+description = "Allow the editor to use one greeting locale"
+commands.allow = ["greet"]
+
+[[permission.scope.allow]]
+locale = "en"

@@ -1,0 +1,863 @@
+{
+  "date": "2026-12-13",
+  "skill": "tauri-v2 1.5.19",
+  "author": "Dmitry Osin",
+  "target": "x86_64-unknown-linux-gnu",
+  "cargo_audit": "0.23.0",
+  "rustsec_sha256": "18c82669bed5117484ce16457238fd334134827eb93529215790a01045605963",
+  "advisories": 1641,
+  "applications": {
+    "demo": {
+      "lock_sha256": {
+        "package-lock.json": "e1bbd9e9143e29b4f7444f7182e25403609b9ecf8cf72e57ffcd46a1088a77c7",
+        "src-tauri/Cargo.lock": "46842c6f9a39ae4882bfa9f693fed8e03e962e3f6ae68aaa8d5c7a0b87d05f14"
+      },
+      "rust_packages": 477,
+      "rust_vulnerabilities": 0,
+      "rust_unmaintained": [
+        "RUSTSEC-2026-0543"
+      ],
+      "npm_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "desktop_linux_debug_embedded": true
+    },
+    "workbench": {
+      "lock_sha256": {
+        "package-lock.json": "5622b4bbac003d6e98c32d3d923bbc3d1787ba902e69f43a02658ed412f116f9",
+        "src-tauri/Cargo.lock": "30e840fda82a74b97a3e4e4a0d4b3f945f301a223b20d0c5298b2aa98a964724"
+      },
+      "rust_packages": 415,
+      "rust_vulnerabilities": 0,
+      "rust_unmaintained": [
+        "RUSTSEC-2026-0543"
+      ],
+      "npm_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "desktop_linux_debug_embedded": true
+    },
+    "desktop": {
+      "lock_sha256": {
+        "package-lock.json": "bd995849701f615418ad4f8258e30e4649b06662cc2b0d8612ad373979f89979",
+        "src-tauri/Cargo.lock": "3135f0e0aa266272778a298dcd7460cc93af30b6e75203474ccef0a0c87439b0"
+      },
+      "rust_packages": 477,
+      "rust_vulnerabilities": 0,
+      "rust_unmaintained": [
+        "RUSTSEC-2026-0370",
+        "RUSTSEC-2026-0371",
+        "RUSTSEC-2026-0372",
+        "RUSTSEC-2026-0543"
+      ],
+      "npm_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "desktop_linux_debug_embedded": true
+    },
+    "inspector": {
+      "lock_sha256": {
+        "package-lock.json": "d031d4f6db739038c787145ddb4e70dae2794064a5374681dedd13deff7867c1",
+        "src-tauri/Cargo.lock": "44d9908fcbc52c98288921e614e9b808087ba8f677ed02564add14f16e3dd417"
+      },
+      "rust_packages": 408,
+      "rust_vulnerabilities": 0,
+      "rust_unmaintained": [
+        "RUSTSEC-2026-0543"
+      ],
+      "npm_vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "desktop_linux_debug_embedded": true
+    }
+  },
+  "linux_release": null,
+  "codec_csv": null,
+  "native_gui_run": false,
+  "device_builds": false,
+  "test_counts": {
+    "python_standalone": 162,
+    "python_companions": 30,
+    "python_package": 8,
+    "demo_rust": 8,
+    "demo_js": 12,
+    "workbench_rust": 27,
+    "workbench_js": 74,
+    "desktop_rust": 113,
+    "desktop_js": 49,
+    "desk_ui_jsdom": 161,
+    "inspector_rust": 13,
+    "inspector_js": 4
+  },
+  "release_candidate": true,
+  "desktop_file_validate": false,
+  "total_tests": 661,
+  "desktop_frontend_bytes": 16347,
+  "desktop_frontend_budget_bytes": 16384,
+  "native_smoke_compiled": true,
+  "test_signature_verified": true,
+  "additional_protocol_reruns": 33,
+  "ci_executed_remotely": false,
+  "cargo_audit_yanked": false,
+  "ui_transport": "mockIPC",
+  "baseline_observations": [
+    {
+      "tag": "save_no_picker",
+      "calls": [
+        "desk_view",
+        "save_note",
+        "desk_view",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action"
+      ],
+      "text": "b",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "No changes",
+      "notice": "",
+      "elapsedMs": 5300,
+      "stored": "b"
+    },
+    {
+      "tag": "save_no_picker",
+      "calls": [
+        "desk_view",
+        "save_note",
+        "desk_view",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action"
+      ],
+      "text": "b",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "No changes",
+      "notice": "",
+      "phase": "after release"
+    },
+    {
+      "tag": "poll_timeout",
+      "calls": [
+        "desk_view",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "close_note",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action"
+      ],
+      "text": "b",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "Draft saved in SQLite",
+      "notice": "",
+      "lateAction": "close",
+      "checkpoint": "b"
+    },
+    {
+      "tag": "poll_timeout",
+      "calls": [
+        "desk_view",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "close_note",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "commit_note"
+      ],
+      "text": "c",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "Draft saved in SQLite",
+      "notice": "",
+      "phase": "new input",
+      "checkpoint": "c"
+    }
+  ],
+  "review_1.5.3": {
+    "after": {
+      "passed": 11,
+      "failed": 0
+    },
+    "counted_separately": true
+  },
+  "timer_checks": [
+    {
+      "tag": "first-user-save",
+      "calls": [
+        "desk_view",
+        "commit_note",
+        "desk_view"
+      ],
+      "text": "b",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "Changes in memory",
+      "notice": "Disk write unconfirmed."
+    },
+    {
+      "tag": "first-user-save",
+      "calls": [
+        "desk_view",
+        "commit_note",
+        "desk_view",
+        "save_note",
+        "next_action",
+        "next_action"
+      ],
+      "text": "b",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "No changes",
+      "notice": ""
+    },
+    {
+      "tag": "timer-queue",
+      "calls": [
+        "desk_view",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "commit_note",
+        "next_action",
+        "next_action"
+      ],
+      "text": "b",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "Changes in memory",
+      "notice": "Busy. Disk write unconfirmed."
+    }
+  ],
+  "clean_new_before_and_after_late_reply": [
+    {
+      "tag": "clean-new",
+      "calls": [
+        "desk_view",
+        "open_note",
+        "desk_view",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action"
+      ],
+      "text": "",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "No changes",
+      "notice": ""
+    },
+    {
+      "tag": "clean-new",
+      "calls": [
+        "desk_view",
+        "open_note",
+        "desk_view",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action",
+        "next_action"
+      ],
+      "text": "",
+      "readOnly": false,
+      "saveAsDisabled": false,
+      "status": "No changes",
+      "notice": ""
+    }
+  ],
+  "audit_1.5.4": {
+    "before": {
+      "passed": 3,
+      "failed": 6
+    },
+    "after": {
+      "passed": 9,
+      "failed": 0
+    },
+    "counted_separately": true
+  },
+  "umask_077_reruns": 113,
+  "audit_1.5.5": {
+    "before": {
+      "passed": 3,
+      "failed": 8
+    },
+    "after": {
+      "passed": 11,
+      "failed": 0
+    },
+    "counted_separately": true
+  },
+  "delayed_reply_observations": {
+    "copy": "export_copy",
+    "active": "A.md",
+    "close_after_6400ms": "editable",
+    "transport": "jsdom/mockIPC"
+  },
+  "review_1.5.6": {
+    "ui_before": 3,
+    "ui_after": 7,
+    "ui_total": 7,
+    "rust_controls_passed": 2,
+    "renamed_command_parameter_rejected": [
+      true,
+      true
+    ],
+    "delayed_new_display_matches_write": true,
+    "draft_retried_after_fence": true,
+    "counted_separately": true
+  },
+  "audit_1.5.7": {
+    "ui_before": 5,
+    "ui_after": 11,
+    "ui_total": 11,
+    "rust_before": 1,
+    "rust_after": 2,
+    "rust_total": 2,
+    "renamed_commit_argument_rejected": [
+      true,
+      true
+    ],
+    "draft_after_cancel": [
+      "b",
+      "c"
+    ],
+    "job_missing_metadata": "verify manually",
+    "counted_separately": true
+  },
+  "audit_1.5.8": {
+    "js_before": 4,
+    "js_after": 9,
+    "js_total": 9,
+    "rust_before": 2,
+    "rust_after": 4,
+    "rust_total": 4,
+    "renamed_response_field_rejected": [
+      true,
+      true
+    ],
+    "picker_released": true,
+    "regression_archive_sha256": "e53956e54883c90bc7b535c8e95623468bb08456e43a1351a756d48fd4a4968c",
+    "manual_reconciliation_draft": "c",
+    "invalid_jump_rejected": true,
+    "counted_separately": true
+  },
+  "audit_1.5.9": {
+    "js_before": 5,
+    "js_after": 11,
+    "js_total": 11,
+    "rust_before": 2,
+    "rust_after": 3,
+    "rust_total": 3,
+    "real_timer_controls": 2,
+    "real_timer_lost_replies_recovered": 2,
+    "renamed_delivery_rejected": [
+      true,
+      true
+    ],
+    "regression_archive_sha256": "609db8f2eb864321d786a618a51ccc872305dd07fb2c162a71747e3c8c13204f",
+    "counted_separately": true
+  },
+  "legacy_fixture_adjustments": {
+    "1.5.3-1.5.7": "Explicit volatile=false for tests expecting disk storage",
+    "1.5.7": "Pass current wrap_revision in Rust test",
+    "1.5.5-1.5.6": "Supply wrap_revision for successful wrap confirmations",
+    "1.5.5-close": "Return retired stamp, next revision and acknowledged content for close reconciliation in copied fixtures.",
+    "1.5.3-poll": "Check early draft dispatch and cancellation of the redundant timer while a menu reply is pending.",
+    "1.5.7-react": "Supply native session metadata and applied edit ticket in the historical React fixtures.",
+    "1.5.16-export": "Return null for export_copy in E02 and H01 picker mocks, keeping file-save snapshots and all original UI assertions.",
+    "1.5.17-progress": "After receiver_closed, respond to snapshot reads with the active ticket and percentage. Check progress before any late delivery or terminal response.",
+    "1.5.18-progress": "The serialized failure test now expects one inert registration and a subsequent snapshot. Independent mock pages use separate adapter instances. Original 1.5.17 audit tests run unchanged."
+  },
+  "desk_schema": 4,
+  "audit_1.5.10": {
+    "before": {
+      "passed": 8,
+      "failed": 9
+    },
+    "after": {
+      "passed": 17,
+      "failed": 0
+    },
+    "js": 8,
+    "rust": 5,
+    "wall_clock": 4,
+    "draft_dispatch_ms_by_click_count": {
+      "1": 4756,
+      "4": 4323
+    },
+    "snapshot_delay_ms": [
+      100,
+      2700
+    ],
+    "regression_archive_sha256": "a99f2018321b995ffaa128607462daf84f90827f1f5e3485666d88961da7c4bb",
+    "counted_separately": true
+  },
+  "documentation_snapshot": "2026-12-12",
+  "audit_1.5.11": {
+    "before": {
+      "passed": 9,
+      "failed": 8
+    },
+    "after": {
+      "passed": 17,
+      "failed": 0
+    },
+    "rust": 7,
+    "profile": 2,
+    "frontend_bytes": {
+      "LF": 16347,
+      "CRLF": 16347
+    },
+    "wall_clock": [
+      {
+        "mode": "start",
+        "delay": 100,
+        "log": [
+          [
+            108,
+            "snapshot delivered"
+          ]
+        ],
+        "close": 0,
+        "saves": 0,
+        "picks": 0,
+        "polls": 30,
+        "readonly": false,
+        "saveAsDisabled": false,
+        "text": "a",
+        "notice": ""
+      },
+      {
+        "mode": "start",
+        "delay": 2700,
+        "log": [
+          [
+            2712,
+            "snapshot delivered"
+          ],
+          [
+            5421,
+            "snapshot delivered"
+          ]
+        ],
+        "close": 0,
+        "saves": 0,
+        "picks": 0,
+        "polls": 18,
+        "readonly": false,
+        "saveAsDisabled": false,
+        "text": "a",
+        "notice": ""
+      },
+      {
+        "mode": "close",
+        "delay": 100,
+        "log": [
+          [
+            2860,
+            "busy"
+          ],
+          [
+            3510,
+            "cancelled response delivered"
+          ],
+          [
+            5362,
+            "snapshot delivered"
+          ]
+        ],
+        "close": 1,
+        "saves": 0,
+        "picks": 0,
+        "polls": 20,
+        "readonly": false,
+        "saveAsDisabled": false,
+        "text": "a",
+        "notice": ""
+      },
+      {
+        "mode": "close",
+        "delay": 2700,
+        "log": [
+          [
+            2863,
+            "busy"
+          ],
+          [
+            3518,
+            "cancelled response delivered"
+          ],
+          [
+            7968,
+            "snapshot delivered"
+          ]
+        ],
+        "close": 1,
+        "saves": 0,
+        "picks": 0,
+        "polls": 14,
+        "readonly": false,
+        "saveAsDisabled": false,
+        "text": "a",
+        "notice": ""
+      },
+      {
+        "mode": "picker",
+        "delay": 100,
+        "log": [
+          [
+            82,
+            "picker confirmed, reply lost"
+          ],
+          [
+            2583,
+            "snapshot delivered"
+          ]
+        ],
+        "close": 0,
+        "saves": 1,
+        "picks": 1,
+        "polls": 25,
+        "readonly": false,
+        "saveAsDisabled": false,
+        "text": "a",
+        "notice": ""
+      },
+      {
+        "mode": "picker",
+        "delay": 2700,
+        "log": [
+          [
+            80,
+            "picker confirmed, reply lost"
+          ],
+          [
+            5180,
+            "snapshot delivered"
+          ],
+          [
+            9985,
+            "snapshot delivered"
+          ]
+        ],
+        "close": 0,
+        "saves": 1,
+        "picks": 1,
+        "polls": 9,
+        "readonly": false,
+        "saveAsDisabled": false,
+        "text": "a",
+        "notice": ""
+      }
+    ],
+    "regression_archive_sha256": "7cdb11dc5580a56c620a8b9addd12fa8adda70df4008c0011c875fe1947dd49a",
+    "counted_separately": true
+  },
+  "production_bundle_jsdom_reruns": 161,
+  "profile_codec_tests_separate": 1,
+  "audit_1.5.12": {
+    "before": {
+      "passed": 13,
+      "failed": 9
+    },
+    "after": {
+      "passed": 22,
+      "failed": 0
+    },
+    "rust": 7,
+    "contracts": 4,
+    "react": 2,
+    "picker": 3,
+    "wall_clock": [
+      {
+        "mode": "save",
+        "delay": 100,
+        "calls": 1,
+        "acked": true,
+        "delivered": 1,
+        "events": [
+          [
+            561,
+            "delivered save"
+          ],
+          [
+            569,
+            "save_note"
+          ]
+        ],
+        "status": "No changes",
+        "notice": ""
+      },
+      {
+        "mode": "save",
+        "delay": 2700,
+        "calls": 1,
+        "acked": true,
+        "delivered": 2,
+        "events": [
+          [
+            3158,
+            "delivered save"
+          ],
+          [
+            5865,
+            "delivered save"
+          ],
+          [
+            5873,
+            "save_note"
+          ]
+        ],
+        "status": "No changes",
+        "notice": ""
+      },
+      {
+        "mode": "close",
+        "delay": 100,
+        "calls": 1,
+        "acked": true,
+        "delivered": 1,
+        "events": [
+          [
+            561,
+            "delivered close"
+          ],
+          [
+            564,
+            "close_note"
+          ]
+        ],
+        "status": "Draft saved in SQLite",
+        "notice": ""
+      },
+      {
+        "mode": "close",
+        "delay": 2700,
+        "calls": 1,
+        "acked": true,
+        "delivered": 2,
+        "events": [
+          [
+            3161,
+            "delivered close"
+          ],
+          [
+            5868,
+            "delivered close"
+          ],
+          [
+            5874,
+            "close_note"
+          ]
+        ],
+        "status": "Draft saved in SQLite",
+        "notice": ""
+      },
+      {
+        "mode": "receipt",
+        "delay": 100,
+        "calls": 1,
+        "acked": false,
+        "delivered": 1,
+        "events": [
+          [
+            115,
+            "save_note"
+          ],
+          [
+            2626,
+            "receipt delivered"
+          ]
+        ],
+        "status": "No changes",
+        "notice": ""
+      },
+      {
+        "mode": "receipt",
+        "delay": 2700,
+        "calls": 1,
+        "acked": false,
+        "delivered": 2,
+        "events": [
+          [
+            115,
+            "save_note"
+          ],
+          [
+            5216,
+            "receipt delivered"
+          ],
+          [
+            7717,
+            "receipt delivered"
+          ]
+        ],
+        "status": "No changes",
+        "notice": ""
+      }
+    ],
+    "regression_archive_sha256": "6b01d04653a0534cf1b5f584157a87c56da2a7574e6350a13ba5931731c462b7",
+    "counted_separately": true
+  },
+  "audit_1.5.13": {
+    "before": {
+      "passed": 6,
+      "failed": 9
+    },
+    "after": {
+      "passed": 15,
+      "failed": 0
+    },
+    "rust": 6,
+    "ui": 6,
+    "python": 3,
+    "regression_archive_sha256": "3ad78268055793d33fed904de997263745295794502216fd0c0c587c7cbc520d",
+    "counted_separately": true
+  },
+  "historical_evidence": "Earlier results retained through 1.5.9. Audit sets for 1.5.10 through 1.5.18 rerun on 1.5.19. Some scenarios overlap the main suite.",
+  "standalone_policy_checks": [
+    "devUrl",
+    "frontendDist",
+    "beforeDevCommand",
+    "beforeBuildCommand",
+    "app.windows[0].create"
+  ],
+  "rustsec_freshness": "Local archive without database commit or date. Yanked releases not checked.",
+  "audit_1.5.14": {
+    "before": {
+      "passed": 10,
+      "failed": 7
+    },
+    "after": {
+      "passed": 17,
+      "failed": 0
+    },
+    "rust": 2,
+    "ui": 9,
+    "policy_cases": 6,
+    "policy_methods": 3,
+    "regression_archive_sha256": "9a8bfc3022c10f9a380e8cb4b30a4fbe5f6d29d795e40bb2882c3c0e41f11bd7",
+    "counted_separately": true
+  },
+  "unchanged_locks_from": "1.5.18",
+  "audit_1.5.15": {
+    "before": {
+      "passed": 9,
+      "failed": 9
+    },
+    "after": {
+      "passed": 18,
+      "failed": 0
+    },
+    "rust": 5,
+    "workbench": 9,
+    "export": 4,
+    "regression_archive_sha256": "4dd7c60a880522b694f01f9d7761a3f714dab756c4039ee6b929bdd39165e2b0",
+    "counted_separately": true,
+    "qualification": "The old terminal mock attempts five callbacks after registry reset. Its assertion alone cannot verify cleanup. Supplemented by a fresh-page test of five sequential jobs, one callback and one final end marker, plus the bundled L03 serialization test."
+  },
+  "audit_1.5.16": {
+    "before": {
+      "passed": 20,
+      "failed": 12
+    },
+    "after_original": {
+      "passed": 31,
+      "failed": 1
+    },
+    "after_with_snapshot_transport": {
+      "passed": 32,
+      "failed": 0
+    },
+    "counted_separately": true,
+    "regression_archive_sha256": "d5183cc43a3dc03f3f8c0fc2e50881085f78daf60244dd5fc193a2e5544efb3f",
+    "qualification": "The old lost-index mock cannot serve session snapshots. A replacement probe verified 37, 75 and 100 percent in React. The missing index can leave one inert callback until page teardown. Twenty subsequent jobs did not add callbacks."
+  },
+  "audit_1.5.17": {
+    "before": {
+      "passed": 6,
+      "failed": 7
+    },
+    "after_original": {
+      "passed": 13,
+      "failed": 0
+    },
+    "counted_separately": true,
+    "native_mockruntime": 2,
+    "production_jsdom": 4,
+    "prior_scenarios": 138,
+    "audit_archive_sha256": "ef72a59da6639327449bf883124a13904d931ee4c2f36ab141c3ff850c612ee3",
+    "regression_archive_sha256": "a23b5c947ed172b18d5db1151f652dfb33c87fcea2ecb7b7a5f14209a281310b"
+  },
+  "audit_1.5.18": {
+    "before": {
+      "passed": 6,
+      "failed": 5
+    },
+    "after_original": {
+      "passed": 11,
+      "failed": 0
+    },
+    "counted_separately": true,
+    "native_mockruntime": 2,
+    "wall_clock_controls": 2,
+    "prior_scenarios": 151,
+    "audit_archive_sha256": "fba0fa47430cfa7fc5f5b2909c8219354c8ae1521864723f90e8e8e0fee121d1",
+    "keyed_remount": "Regression reproduced before the mount-effect fix and included in the permanent suite."
+  }
+}

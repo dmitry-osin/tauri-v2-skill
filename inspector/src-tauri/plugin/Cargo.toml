@@ -1,0 +1,14 @@
+[package]
+name = "tauri-plugin-metrics"
+links = "tauri-plugin-metrics"
+version = "0.1.0"
+edition = "2021"
+authors = ["Dmitry Osin"]
+
+[build-dependencies]
+tauri-plugin = { version = "=2.8.0", features = ["build"] }
+schemars = "0.8"
+
+[dependencies]
+tauri = { version = "=2.13.0", default-features = false }
+serde = { version = "1", features = ["derive"] }

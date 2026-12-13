@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "metrics",
+  "local": true,
+  "platforms": ["windows", "linux", "macOS"],
+  "webviews": ["main"],
+  "permissions": [{
+    "identifier": "metrics:allow-measure",
+    "allow": [{"unit":"bytes"}, {"unit":"scalars"}],
+    "deny": [{"unit":"scalars"}]
+  }]
+}

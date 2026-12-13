@@ -1,0 +1,24 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desk",
+  "platforms": [
+    "windows",
+    "linux",
+    "macOS"
+  ],
+  "local": true,
+  "webviews": [
+    "main"
+  ],
+  "permissions": [
+    "allow-desk-view",
+    "allow-open-note",
+    "allow-commit-note",
+    "allow-pick-save",
+    "allow-save-note",
+    "allow-next-action",
+    "allow-close-note",
+    "allow-export-copy",
+    "allow-set-wrap"
+  ]
+}

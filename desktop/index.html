@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Notes</title>
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<header>DESK NOTES<strong id="name">Connecting…</strong></header>
+<nav aria-label="Document">
+<button data-action="new">New</button>
+<button data-action="open">Open</button>
+<button data-action="save" class="primary">Save</button>
+<button data-action="saveAs">Save As…</button>
+<button id="wrap" data-action="wrap" aria-pressed="false">Word wrap</button>
+</nav>
+<aside id="notice" role="status"></aside>
+<button id="checked" hidden>I checked the file</button>
+<textarea readonly spellcheck="false" aria-label="Markdown text" placeholder="Start writing…"></textarea>
+<footer><span id="status" role="status"></span><span id="watch"></span><span id="hotkey"></span></footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

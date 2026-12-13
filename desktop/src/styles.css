@@ -1,0 +1,14 @@
+* { box-sizing: border-box }
+body { display: flex; flex-direction: column; height: 100vh; margin: 0; color: #233841; background: #f6f7f4; font: 14px system-ui }
+header, nav, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 4vw }
+header { background: #123737; color: #fff; padding-block: 18px; gap: 18px }
+strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1 }
+button { font: inherit; border-radius: 6px; border: 1px solid #c5d1ce; padding: 7px 10px; background: #fff; color: inherit; cursor: pointer }
+.primary { background: #196252; border-color: #196252; color: #fff }
+[aria-pressed=true] { border-color: #49897b; background: #d7eee8 }
+button:hover { border-color: #377567 }
+:disabled { opacity: .63; cursor: wait }
+aside:not(:empty) { padding: 9px 4vw; background: #fff0c9; color: #733f12; font-size: 13px }
+textarea { resize: none; flex: 1; min-height: 60px; padding: 4vh max(5vw, (100vw - 760px)/2); border: 1px solid #dae1de; font: 16px/1.7 monospace; color: #1c2f35; tab-size: 4 }
+textarea:focus { outline: 2px solid #6fa999; outline-offset: -2px }
+footer { justify-content: space-between; font-size: 12px; color: #435957 }

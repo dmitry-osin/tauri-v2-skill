@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "workbench",
+  "platforms": ["windows", "linux", "macOS"],
+  "local": true,
+  "webviews": ["main"],
+  "permissions": ["allow-session-view", "allow-edit-note", "allow-run-job", "allow-cancel-job"]
+}

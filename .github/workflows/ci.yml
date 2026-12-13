@@ -1,0 +1,237 @@
+name: Tauri desktop checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 110
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      RUSTUP_TOOLCHAIN: "1.100.1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Validate standalone package
+        run: |
+          python tauri-v2/scripts/check_examples.py
+          python tauri-v2/scripts/test_examples.py
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libssl-dev libxdo-dev desktop-file-utils build-essential xvfb xauth dbus-x11
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+      - run: python -m pip install jsonschema==4.26.0
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: demo
+      - run: npm test
+        working-directory: demo
+      - run: npm run build
+        working-directory: demo
+      - run: cargo fmt --check
+        working-directory: demo/src-tauri
+      - run: cargo check --locked --all-targets
+        working-directory: demo/src-tauri
+      - run: cargo test --locked
+        working-directory: demo/src-tauri
+      - name: Check embedded origin and reject the Vite origin
+        run: cargo test --locked --features tauri/custom-protocol --lib
+        working-directory: demo/src-tauri
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: workbench
+      - run: npm test
+        working-directory: workbench
+      - run: npm run build
+        working-directory: workbench
+      - run: cargo fmt --check
+        working-directory: workbench/src-tauri
+      - run: cargo check --locked --all-targets
+        working-directory: workbench/src-tauri
+      - run: cargo test --locked
+        working-directory: workbench/src-tauri
+      - run: "cargo test --locked --features tauri/custom-protocol grants::"
+        working-directory: workbench/src-tauri
+      - name: Build ACL application
+        working-directory: demo
+        run: npm run tauri build -- --debug --no-bundle --ci -- --locked
+      - name: Build React workbench
+        working-directory: workbench
+        run: npm run tauri build -- --debug --no-bundle --ci -- --locked
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: desktop
+      - run: npm test
+        working-directory: desktop
+      - run: npm run build
+        working-directory: desktop
+      - run: python tools/package_check.py --frontend-only
+      - run: cargo test --locked --example profile -- codec_
+        working-directory: desktop/src-tauri
+      - run: cargo fmt --check
+        working-directory: desktop/src-tauri
+      - run: cargo check --locked --all-targets
+        working-directory: desktop/src-tauri
+      - run: cargo test --locked
+        working-directory: desktop/src-tauri
+      - run: "cargo test --locked --features tauri/custom-protocol grants::"
+        working-directory: desktop/src-tauri
+      - name: Build Desk Notes
+        working-directory: desktop
+        run: npm run tauri build -- --debug --no-bundle --ci -- --locked
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: inspector
+      - run: npm test
+        working-directory: inspector
+      - run: npm run build
+        working-directory: inspector
+      - run: cargo fmt --all --check
+        working-directory: inspector/src-tauri
+      - run: cargo test --workspace --locked
+        working-directory: inspector/src-tauri
+      - run: cargo test --locked --test grants --features tauri/custom-protocol
+        working-directory: inspector/src-tauri
+      - run: npm run tauri build -- --debug --no-bundle --ci -- --locked
+        working-directory: inspector
+      - name: Lint locked Rust workspaces
+        shell: bash
+        run: |
+          set -eu
+          for app in demo workbench desktop inspector; do
+            (cd "$app/src-tauri" && cargo clippy --workspace --locked --all-targets -- -D warnings)
+          done
+      - run: npm exec --offline -- vite build --ssr src/main.ts --outDir .test-build
+        working-directory: desktop
+      - run: node --test workbench/desk-ui.test.mjs
+      - run: node --test workbench/desk-ui.test.mjs
+        env:
+          DESK_PRODUCTION: '1'
+      - run: python tools/test_package.py
+      - run: python tools/signature_check.py
+      - name: Validate built applications
+        run: >-
+          python tauri-v2/scripts/check_examples.py --demo demo --workbench workbench --desktop desktop --inspector inspector --built
+          --schema demo/node_modules/@tauri-apps/cli/config.schema.json
+          --acl-schema demo/src-tauri/gen/schemas/desktop-schema.json
+      - run: python test_companions.py
+      - name: Verify native IPC on Linux
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
+        working-directory: demo/src-tauri
+        run: xvfb-run -a dbus-run-session -- cargo run --locked --example native_smoke --features tauri/custom-protocol
+      - name: Verify native IPC on Windows and macOS
+        if: runner.os != 'Linux'
+        timeout-minutes: 10
+        working-directory: demo/src-tauri
+        run: cargo run --locked --example native_smoke --features tauri/custom-protocol
+      - name: Exercise plugin on both origins
+        working-directory: inspector
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          set -eu
+          for mode in dev embedded; do
+            if [ "$RUNNER_OS" = "Linux" ]; then
+              xvfb-run -a dbus-run-session -- node e2e.mjs "$mode"
+            else
+              node e2e.mjs "$mode"
+            fi
+          done
+      - name: Build unsigned offline Windows test package
+        if: runner.os == 'Windows' && github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: |
+          $cfg = (Resolve-Path tauri-v2/examples/desk/windows-offline.json).Path
+          Push-Location desktop
+          npm.cmd run tauri build -- --ci --config "$cfg" -- --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+          $files = @(Get-ChildItem target/release/bundle/nsis -Filter '*-setup.exe')
+          if ($files.Count -ne 1) { throw 'Expected one NSIS setup executable' }
+          Get-FileHash -Algorithm SHA256 -LiteralPath $files[0].FullName
+      - name: Retain unsigned NSIS for isolated testing
+        if: runner.os == 'Windows' && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-nsis-test-only
+          path: target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 3
+      - name: Package Linux sample and record measurements
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p reports
+          (cd desktop && npm run tauri build -- --bundles deb --ci -- --locked)
+          python tools/package_check.py target/release/bundle/deb/*.deb > reports/deb.json
+          dpkg-deb -x target/release/bundle/deb/*.deb "$RUNNER_TEMP/desk-package"
+          desktop-file-validate "$RUNNER_TEMP/desk-package/usr/share/applications/Desk Notes.desktop"
+          (cd desktop/src-tauri && cargo run --release --locked --example profile) > reports/codec.csv
+      - name: Retain Linux size and timing results
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-measurements
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
+
+  advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Install pinned audit tool outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: cargo +1.100.1 install cargo-audit --version 0.23.0 --locked
+      - name: Audit public sample dependencies
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -eu
+          mkdir -p reports
+          failed=0
+          rustc +1.100.1 -Vv > reports/versions.txt
+          cargo audit --version >> reports/versions.txt
+          npm --version >> reports/versions.txt
+          for app in demo workbench desktop inspector; do
+            src="$GITHUB_WORKSPACE/$app"
+            cargo audit --file "$src/src-tauri/Cargo.lock" --json > "reports/$app.rust.json" || failed=1
+            mkdir "$app"
+            cp "$src/package.json" "$src/package-lock.json" "$app/"
+            (cd "$app" && npm audit --json --ignore-scripts) > "reports/$app.npm.json" || failed=1
+          done
+          exit "$failed"
+      - name: Keep advisory results even on failure
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-reports
+          path: ${{ runner.temp }}/reports/
+          if-no-files-found: error
+          retention-days: 14

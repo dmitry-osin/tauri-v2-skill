@@ -1,0 +1,14 @@
+interface:
+  display_name: Tauri v2
+  short_description: Build, secure and test Tauri 2 desktop and mobile apps
+  default_prompt: Use $tauri-v2 to implement this Tauri change, check permissions
+    and verify the affected platforms.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

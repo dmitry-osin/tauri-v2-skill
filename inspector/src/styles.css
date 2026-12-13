@@ -1,0 +1,15 @@
+body { margin: 0; background: #f5f7fb; color: #17213a; font: 15px/1.45 system-ui, sans-serif }
+main { margin: 6% 7% }
+header, li { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+header { font-size: 12px; font-weight: 700; letter-spacing: .13em; color: #536383 }
+header code { background: #dde6fa; color: #243f87; padding: 4px 10px; border-radius: 6px }
+h1 { margin: 18px 0 3px; font-size: 27px; letter-spacing: -.025em }
+p { margin: 0; color: #51607a }
+ul { padding: 0; margin: 18px 0; background: white; border: 1px solid #dae1ed; border-radius: 12px }
+li { padding: 12px 15px; font-size: 14px; color: #087354 }
+li + li { border-top: 1px solid #e8ebf3 }
+li code { color: #243553 }
+.failed { color: #ad2935 }
+button { font: inherit; font-weight: 600; background: #2845a5; color: white; border: none; padding: 10px 18px; border-radius: 9px; cursor: pointer }
+button:disabled { opacity: .6 }
+button:hover { background: #193687 }

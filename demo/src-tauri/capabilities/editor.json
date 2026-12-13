@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "editor",
+  "description": "Local editor commands only",
+  "local": true,
+  "platforms": ["windows", "macOS", "linux"],
+  "webviews": ["main"],
+  "permissions": ["allow-editor-greeting", "allow-version"]
+}

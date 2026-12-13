@@ -1,0 +1,10 @@
+{
+  "bundle": {
+    "targets": ["nsis"],
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": {"type": "offlineInstaller"},
+      "nsis": {"installMode": "currentUser"}
+    }
+  }
+}

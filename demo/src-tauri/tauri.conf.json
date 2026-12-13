@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Editor Sample",
+  "version": "0.1.0",
+  "identifier": "com.example.editorsample",
+  "build": {
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../dist",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "tauri-v2 · main",
+        "url": "index.html",
+        "dragDropEnabled": false,
+        "width": 560,
+        "height": 445,
+        "minWidth": 455,
+        "minHeight": 355,
+        "x": 60,
+        "y": 120
+      },
+      {
+        "label": "preview",
+        "title": "tauri-v2 · preview",
+        "url": "index.html",
+        "dragDropEnabled": false,
+        "width": 560,
+        "height": 445,
+        "minWidth": 455,
+        "minHeight": 355,
+        "x": 650,
+        "y": 120
+      }
+    ],
+    "security": {
+      "capabilities": [
+        "editor"
+      ],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ]
+  }
+}

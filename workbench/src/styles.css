@@ -1,0 +1,14 @@
+body { background:#f6f7fb; color:#152341; font:16px/1.5 system-ui,sans-serif; margin:0 }
+main { margin: 6% auto; width:86%; max-width:620px }
+header,span { color:#435888; font-size:14px; font-weight:650; letter-spacing:.06em }
+h1 { margin:12px 0 0; font-size:34px; letter-spacing:-.03em }
+p { color:#52617d; margin:6px 0 20px }
+section,footer { display:flex; gap:14px }
+article { flex:1; min-width:0; background:white; border:1px solid #dfe4f1; border-radius:16px; padding:20px; margin:0 0 24px }
+strong { display:block; font-size:20px; margin:8px 0 18px; overflow-wrap:anywhere }
+button { font:inherit; font-weight:550; padding:8px 16px; border:0; border-radius:8px; background:#e9edff; color:#21419b; cursor:pointer }
+button:disabled { opacity:.5; cursor:default }
+button:enabled:hover { filter:brightness(.93) }
+footer button:first-child { background:#2746a4; color:white }
+progress { width:100%; margin:8px 0 20px; accent-color:#166958 }
+[role=alert] { color:#9b2b30 }

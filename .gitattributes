@@ -1,0 +1,4 @@
+desktop/index.html text eol=lf
+desktop/src/*.ts text eol=lf
+desktop/src/*.css text eol=lf
+desktop/vite.config.mjs text eol=lf

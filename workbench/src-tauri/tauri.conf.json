@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Tauri Workbench",
+  "version": "0.1.0",
+  "identifier": "com.example.tauriworkbench",
+  "build": {
+    "devUrl": "http://localhost:5183",
+    "frontendDist": "../dist",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Tauri Workbench",
+        "dragDropEnabled": false,
+        "width": 720,
+        "height": 620,
+        "minWidth": 490,
+        "minHeight": 520
+      }
+    ],
+    "security": {
+      "capabilities": [
+        "workbench"
+      ],
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ]
+  }
+}
