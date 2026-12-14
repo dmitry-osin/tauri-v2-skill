@@ -1,5 +1,7 @@
 # Tauri v2 skill for Codex
 
+[![Skill Security](https://github.com/dmitry-osin/tauri-v2-skill/actions/workflows/skill-security.yml/badge.svg?branch=main)](https://github.com/dmitry-osin/tauri-v2-skill/actions/workflows/skill-security.yml)
+
 Use `$tauri-v2` to build, migrate, debug, review, and release Tauri 2 applications. The skill helps Codex trace a feature from a web frontend through Tauri’s inter-process communication (IPC) layer to the Rust code that handles it. It covers desktop apps and includes guidance for Android and iOS.
 
 **Author** Dmitry Osin <d@osin.pro>
@@ -115,6 +117,12 @@ python test_companions.py
 ```
 
 For Rust tests, live WebView checks, and packaging commands, see the [testing guide](tauri-v2/references/testing-and-versions.md) and [CI workflow](.github/workflows/ci.yml). The [historical test results](evidence.json) include translated status messages. The recorded sizes and hashes refer to the original builds.
+
+## Skill security
+
+The [Skill Security workflow](.github/workflows/skill-security.yml) runs [Cisco AI Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) on the installable `tauri-v2/` directory on every push and pull request. It uses the balanced policy without an LLM or external scanning service.
+
+Open the [workflow run](https://github.com/dmitry-osin/tauri-v2-skill/actions/workflows/skill-security.yml) for counts by severity and the `skill-security` SARIF artifact, retained for 30 days. Results also appear in [GitHub Code Scanning](https://github.com/dmitry-osin/tauri-v2-skill/security/code-scanning) except for pull requests from forks. A green badge means the workflow completed successfully. Review the findings separately. They do not block releases.
 
 ## Publish a skill release
 
