@@ -4,7 +4,7 @@ Start with [SKILL.md](SKILL.md). Use [the reference index](references/README.md)
 
 Keep the folder intact when using the skill in a local project. No installation hook is required. The optional offline checker is described in [testing and versions](references/testing-and-versions.md).
 
-Original package 1.0.1 · MIT as declared by the supplied package. Revision 1.5.20 by Dmitry Osin. Documentation reviewed 2026-12-12.
+Original package 1.0.1 · [MIT License](LICENSE). Revision 1.5.20 by Dmitry Osin. Documentation reviewed 2026-12-12.
 
 ## Changes in 1.5.20
 

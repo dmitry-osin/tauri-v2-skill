@@ -6,6 +6,8 @@ Use `$tauri-v2` to build, migrate, debug, review, and release Tauri 2 applicatio
 
 **Author** Dmitry Osin <d@osin.pro>
 
+**License** [MIT](LICENSE)
+
 **Skill version** [1.5.20](tauri-v2/README.md)
 
 **Latest stable Tauri v2** [2.13.1](https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.13.1) for the Rust `tauri` crate, checked on December 13, 2026.

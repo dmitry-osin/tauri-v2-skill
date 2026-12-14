@@ -1,5 +1,6 @@
 ---
 name: tauri-v2
+license: MIT
 description: "Build, migrate, debug, review and release Tauri 2.x applications using Rust and web frontends. Use for src-tauri, tauri.conf.json, Tauri IPC and commands, capabilities, plugin scopes, WebView security, local documents, Vite, React and TypeScript integration, cancellation, safe shutdown, mobile activity and URI handling, custom plugins, profiling, native E2E, dependency audits, installers, file associations, safe saves, file watchers, crash recovery, SQLite, logs, window DPI, global shortcuts, tray icons, sidecars, deep links, signing, updates and tests. Include v1 to v2 migrations. Skip unrelated Rust, browser-only frontend work and standalone uses of invoke or emit."
 ---
 
